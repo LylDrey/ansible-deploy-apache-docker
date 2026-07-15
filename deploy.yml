@@ -1,0 +1,44 @@
+---
+- name: Deployer Apache via Docker
+  hosts: prod
+  become: yes
+
+
+  tasks:
+
+  - name: Installer Python 3
+    yum:
+      name: python3
+      state: present
+
+  - name: Installer pip3
+    yum:
+      name: python3-pip
+      state: present
+
+  - name: Reinitialiser la connexion
+    meta: reset_connection
+
+  - name: Installer Docker SDK Python
+    vars:
+      ansible_python_interpreter: /usr/bin/python3
+    pip:
+      name: docker
+      executable: pip3
+
+  - name: Telecharger image httpd
+    docker_image:
+      name: httpd
+      source: pull
+    vars:
+      ansible_python_interpreter: /usr/bin/python3
+
+  - name: Demarrer le conteneur apache
+    docker_container:
+      name: apache
+      image: httpd
+      state: started
+      ports:
+        - "80:80"
+    vars:
+      ansible_python_interpreter: /usr/bin/python3

@@ -1,0 +1,7 @@
+all:
+  children:
+    prod:
+      hosts:
+        node2:
+          ansible_host: 10.0.1.5
+
